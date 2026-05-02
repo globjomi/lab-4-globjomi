@@ -1,0 +1,84 @@
+answers 
+excercise 1 answers 
+Shift -2:
+Key:       5  2  3  2  2  1  4
+Recorded:     3  2  2  1
+Matches: only position 3 (2=2) ✓
+Score = 1
+Shift -1:
+Key:       5  2  3  2  2  1  4
+Recorded:        3  2  2  1
+Matches: position 2 (3=3) ✓, position 3 (2=2) ✓, position 4 (2=2) ✓, position 5 (1=1) ✓
+Score = 4
+Shift 0:
+Key:       5  2  3  2  2  1  4
+Recorded:           3  2  2  1
+Matches: only position 4 (2=2) ✓
+Score = 1
+Shift +1:
+Key:       5  2  3  2  2  1  4
+Recorded:              3  2  2  1
+Matches: none
+Score = 0
+Summary:
+Shift -2 = 1, Shift -1 = 4, Shift 0 = 1, Shift +1 = 0
+Best alignment = Shift -1
+Maximum score = 4
+The recorded signal matches the key perfectly at positions 2-5.
+
+*I did use Ai for this question to be able to better represent the data and I was slightly confused with the origin of how to compare
+the Key to recorded but once I got the hang of it it was smooth, AI used for display*
+
+
+excercise 2
+
+1.	Explain why testing all offsets (shifts) guarantees the optimal score. 
+by testing all the shifts we were able to make sure and guarantee which one was the true proper best match, had we not tested all of them we still might
+have come across the right answer but without a compeletly tested data set so we wouldn not known with certainty 
+
+
+2.	What does Shift Left mean in signal alignment?
+Shift Left means the recorded signal is moved to the left relative to the key.
+This means the recorded signal starts earlier in the key, covering positions closer to the beginning.
+
+3.	What does No Shift mean?
+No Shift means the recorded signal stays in its default position with no movement, 
+aligned to the end of the key since the recording started late.
+
+4.	What does Shift Right mean?
+Shift Right means the recorded signal is moved to the right relative to the key. 
+This means the recorded signal starts later in the key, covering positions closer to the end.
+
+5.where is this algorithim used ? 
+I wouls expect to see this algorithim used i something with DNA amino acid matching.
+
+Exercie 3 
+
+The key signal represents the correct answers. 
+It is the reference that all exams are compared against to determine how many answers are right.
+
+The exam signal represents a student's answers. 
+It is compared position by position against the key to calculate a score.
+
+The exam signal may be shorter because a student did not answer all the questions, ran out of time, or left some blank.
+ That is why examResponseCount is tracked separately for each exam.
+
+The grading program must test multiple shifts because the recorded signal may have started late or early due to a timing/synchronization error. 
+Testing all shifts finds where the signals align best.
+
+The program must check array bounds because the exam may have fewer answers than the key. 
+If you go past the exam's length you access memory that was never filled in, which causes wrong results or crashes.
+
+
+bestScore = 0
+bestShift = 0
+for each shift from -n to +n:
+score = 0
+for each position i in exam:
+if exam[i] lines up with a valid key position:
+if exam[i] == key[i + shift]:
+score = score + 1
+if score > bestScore:
+bestScore = score
+bestShift = shift
+return bestScore, bestShift
